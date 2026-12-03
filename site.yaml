@@ -35,6 +35,8 @@ menu:
     children:
       - title: Lumev
         url: /products/lumev/
+      - title: NetCB
+        url: /products/netcb/
       - title: Media Archive
         url: /products/media-archive/
       - title: Stealth Safe
