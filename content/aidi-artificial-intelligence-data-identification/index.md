@@ -15,7 +15,7 @@ tags:
 - data masking
 - Machine Learning
 - ML
-summary: AIDI is a progressive data type identification system based on machine learning. By default, AIDI is trained to identify basic data types (cities, phone numbers, email addresses, and so on), but as you use it, you…
+summary: A machine learning tool for identifying data types such as cities, telephone numbers and email addresses.
 cover: cover.png
 app_category: BusinessApplication
 ---

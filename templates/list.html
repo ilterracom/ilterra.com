@@ -15,7 +15,7 @@
     <h2 class="group-title">Experience</h2>
     <ul class="exp-mini">
       {% for e in experience_items %}
-      <li><strong>{{ e.company }}</strong> — {{ e.role }} <span class="muted">{{ e.start_date | month_label }} – {{ e.end_date | month_label }}</span></li>
+      <li><strong>{% if e.page %}<a href="{{ e.page }}">{{ e.company }}</a>{% else %}{{ e.company }}{% endif %}</strong> — {{ e.role }} <span class="muted">{{ e.start_date | month_label }} – {{ e.end_date | month_label }}</span></li>
       {% endfor %}
     </ul>
   </section>

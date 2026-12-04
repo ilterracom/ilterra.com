@@ -2,6 +2,8 @@
 title: Pioneer Trigger
 date: '2022-10-22'
 type: product
+release_date: "2022-10-11"
+release_source: "https://apps.apple.com/us/app/pioneer-trigger/id1640497829"
 categories:
 - our-products
 - our-products/mobile
@@ -11,7 +13,7 @@ tags:
 - security
 - swift
 policy: https://policies.ilterra.com/pioneer-trigger/
-summary: A mobile application for devices based on iOS operating systems that solves the problems of automated monitoring of the surrounding space. The application is able to solve many problems from completely different areas…
+summary: An iOS utility that uses device sensors and configurable alerts to monitor activity in its surroundings.
 cover: cover.jpg
 links:
 - title: App Store

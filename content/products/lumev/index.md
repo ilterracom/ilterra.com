@@ -2,10 +2,15 @@
 title: Lumev
 date: '2026-09-17'
 type: product
+release_date: "2026-09-17"
+release_source: "https://apps.apple.com/us/app/lumev/id6811614331"
 categories:
 - our-products
 - our-products/mobile
 tags:
+- Film Photography
+- Light Meter
+- Offline Processing
 - ios
 - mobile
 weight: 10

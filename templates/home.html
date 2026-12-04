@@ -12,6 +12,8 @@
   </div>
 </section>
 
+<div class="container">{% include "partials/cv_download.html" %}</div>
+
 {% if tag_cloud %}
 <section class="tags-band">
   <h2 class="visually-hidden">Tags</h2>
@@ -20,10 +22,14 @@
 {% endif %}
 
 {% if experience %}
-<section class="section timeline-section">
-  <h2 class="section-title center"><a href="/work-experience/">Experience Timeline</a></h2>
+<section class="section timeline-section" id="contract-experience" aria-labelledby="contract-experience-title">
+  <h2 class="section-title center" id="contract-experience-title"><a href="/work-experience/">Contract Experience</a></h2>
   {% include "partials/timeline.html" %}
 </section>
+{% endif %}
+
+{% if product_years %}
+{% include "partials/product_journey.html" %}
 {% endif %}
 
 {% set a = site.home.articles %}

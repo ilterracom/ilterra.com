@@ -3,14 +3,18 @@ title: Simetria
 date: '2020-11-10'
 updated: '2022-07-29'
 type: product
+release_date: "2020-11-10"
+release_source: "https://apps.apple.com/us/app/simetria/id1517643256"
 categories:
 - our-products
 - our-products/mobile
 tags:
+- Drawing
+- Symmetry
 - ios
 - mobile
 policy: https://policies.ilterra.com/simetria/
-summary: This application should be interesting for people who are fond of drawing, and those who, in between work, take a pencil or pen in hand and begin to draw various figures on paper without thinking about their meaning at…
+summary: An iOS drawing app for symmetrical patterns and mandalas, with adjustable symmetry, colour mixing and image export.
 cover: cover.jpg
 links:
 - title: App Store

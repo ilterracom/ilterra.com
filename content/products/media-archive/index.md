@@ -2,10 +2,15 @@
 title: Media Archive
 date: '2026-05-21'
 type: product
+release_date: "2025"
+release_date_label: "Mid-2025"
 categories:
 - our-products
 - our-products/web
 tags:
+- Self-Hosted
+- AI
+- Face Recognition
 - docker
 - php
 - MySQL

@@ -45,7 +45,8 @@
     var vp = tl.querySelector(".tl-viewport");
     var prev = tl.querySelector(".tl-prev");
     var next = tl.querySelector(".tl-next");
-    var horizontal = function () { return window.matchMedia("(min-width: 821px)").matches; };
+    var layout = window.matchMedia("(min-width: 821px)");
+    var horizontal = function () { return layout.matches; };
 
     function update() {
       var overflow = horizontal() && vp.scrollWidth > vp.clientWidth + 2;
@@ -56,20 +57,28 @@
         next.disabled = vp.scrollLeft + vp.clientWidth >= vp.scrollWidth - 2;
       }
     }
-    function step(dir) { vp.scrollBy({ left: dir * vp.clientWidth * 0.8, behavior: "smooth" }); }
+    function step(dir) {
+      vp.scrollBy({ left: dir * vp.clientWidth * 0.8,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+
+    function showLatest() {
+      var behavior = vp.style.scrollBehavior;
+      vp.style.scrollBehavior = "auto";
+      vp.scrollLeft = horizontal() ? vp.scrollWidth : 0;
+      vp.style.scrollBehavior = behavior;
+      update();
+    }
 
     prev.addEventListener("click", function () { step(-1); });
     next.addEventListener("click", function () { step(1); });
     vp.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-
-    if (horizontal()) {
-      var behavior = vp.style.scrollBehavior;
-      vp.style.scrollBehavior = "auto";
-      vp.scrollLeft = vp.scrollWidth;
-      vp.style.scrollBehavior = behavior;
+    layout.addEventListener("change", showLatest);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(update).observe(vp);
     }
-    update();
+    showLatest();
   });
 
   // ---- "On this page": highlight the section currently in view

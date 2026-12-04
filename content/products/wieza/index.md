@@ -3,6 +3,12 @@ title: Wieza
 date: '2026-04-10'
 updated: '2026-05-21'
 type: product
+release_date: "2026-04"
+tags:
+- macOS
+- SSH
+- Access Control
+- TOTP
 categories:
 - our-products
 - our-products/devops-our-products

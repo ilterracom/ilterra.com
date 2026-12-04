@@ -2,10 +2,14 @@
 title: MIDI Converter
 date: '2026-01-18'
 type: product
+release_date: "2026-01"
 categories:
 - our-products
 - our-products/web
 tags:
+- MIDI
+- Music
+- File Conversion
 - docker
 - python
 policy: https://policies.ilterra.com/midi-converter/

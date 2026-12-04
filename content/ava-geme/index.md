@@ -7,10 +7,11 @@ categories:
 - our-products
 - our-products/mobile
 tags:
+- Game Development
 - AppleTV
 - ios
 - swift
-summary: The game is based on real events and the laws of space. By playing this game you are trying to defeat not only your opponent, but also fight against the obstacles of an uncontrollable galaxy. At first glance it will…
+summary: A space-themed game for iOS and Apple TV, combining competitive play with obstacles in a changing galaxy.
 cover: cover.jpg
 os: "iOS, tvOS"
 app_category: GameApplication

@@ -2,6 +2,7 @@
 title: ilTerra Media Archive — Preserve Stories, Not Just Files
 date: '2025-10-22'
 type: product
+product_timeline: false  # The current product introduction is /products/media-archive/.
 categories:
 - our-products
 - our-products/web

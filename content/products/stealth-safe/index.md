@@ -3,11 +3,16 @@ title: Stealth Safe
 date: '2026-02-24'
 updated: '2026-06-12'
 type: product
+release_date: "2023-09-25"
+release_source: "https://apps.apple.com/us/app/stealth-safe/id6464050813"
 categories:
 - our-products
 - our-products/mobile
 - our-products/devops-our-products
 tags:
+- Encrypted Storage
+- Local-First
+- Secret Management
 - ios
 - mobile
 - security

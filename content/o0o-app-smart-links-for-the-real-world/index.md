@@ -6,6 +6,9 @@ categories:
 - our-products
 - our-products/web
 tags:
+- Telegram
+- QR Codes
+- Link Management
 - api
 - docker
 - MySQL

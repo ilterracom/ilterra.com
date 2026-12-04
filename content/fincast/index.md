@@ -17,7 +17,7 @@ tags:
 - mobile
 - watchOS
 policy: https://policies.ilterra.com/fincast/
-summary: FinCast is a set of applications for various devices whose task is to provide the user with information about the current exchange rates of the National Bank of the Republic of Belarus (at this moment, the project is…
+summary: Exchange-rate applications and statistical forecasts for iOS, watchOS and Apple TV.
 cover: cover.jpg
 os: "iOS, watchOS, tvOS"
 app_category: FinanceApplication

@@ -34,7 +34,9 @@ jobs:
         if: github.ref == 'refs/heads/release'
         uses: actions/configure-pages@v5
 
-      - name: Build site
+      # build.py also generates downloads/yauhen-panimatchanka-cv.pdf from
+      # the current experience, product and contact records.
+      - name: Build site and English CV
         env:
           # A repository variable SITE_URL overrides the detected address.
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}

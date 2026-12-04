@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 import http.server
 import json
@@ -32,6 +33,7 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
+from cv_export import CV_URL, build_cv
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -302,7 +304,10 @@ class Site:
         self.env.filters.update(date_long=date_long, date_short=date_short, month_label=month_label,
                                 slugify=slugify, truncate_text=truncate, markdown_inline=markdown_inline)
         self.env.globals.update(site=self.config, build_year=dt.date.today().year, dev=bool(args.serve),
-                                icon=self.icon, abs_url=self.abs_url, site_url=self.site_url)
+                                icon=self.icon, abs_url=self.abs_url, site_url=self.site_url,
+                                cv_url=CV_URL,
+                                asset_versions={path: hashlib.sha256((STATIC / path).read_bytes()).hexdigest()[:12]
+                                                for path in ("assets/css/site.css", "assets/js/site.js")})
 
     # ---- data
 
@@ -399,8 +404,29 @@ class Site:
         products = by_type("product")
         featured = sorted([p for p in products if p.weight is not None], key=lambda p: p.weight)
         others = newest([p for p in products if p.weight is None])
+        # Release dates are independent of article dates. YYYY and YYYY-MM retain
+        # their precision in labels; missing parts are used only for sorting.
+        years = {}
+        for product in products:
+            if not product.meta.get("product_timeline", True):
+                continue
+            release = str(product.meta.get("release_date") or "")
+            date = product.date
+            label = date_long(date)
+            if release:
+                if not re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", release):
+                    raise ValueError(f"{product.source}: release_date must be YYYY, YYYY-MM or YYYY-MM-DD")
+                date = dt.date.fromisoformat(release + {4: "-01-01", 7: "-01", 10: ""}[len(release)])
+                label = product.meta.get("release_date_label") or (
+                    release if len(release) == 4 else month_label(date) if len(release) == 7 else date_long(date))
+            if date:
+                years.setdefault(date.year, []).append({"page": product, "date": date, "date_label": label,
+                    "date_value": release or date.isoformat(), "date_kind": "First released" if release else "Published"})
+        product_years = [{"year": year, "items": sorted(items, key=lambda item: item["date"], reverse=True)}
+                         for year, items in sorted(years.items(), reverse=True)]
         return {
             "products": featured + others,
+            "product_years": product_years,
             "featured_products": featured,
             "other_products": others,
             "clients": newest(by_type("client")),
@@ -641,6 +667,9 @@ class Site:
             render_markdown(p)
         self.build_taxonomies()
         self.coll = self.collections()
+        cv_path = self.out / CV_URL.lstrip("/")
+        build_cv(cv_path, self.config, self.experience, self.coll, self.by_url, self.site_url)
+        self.env.globals["cv_url"] = CV_URL + "?v=" + hashlib.sha256(cv_path.read_bytes()).hexdigest()[:12]
 
         urls: list[tuple[str, dt.date | None]] = []
         for p in self.pages:

@@ -9,6 +9,7 @@
 #   url:     optional external link (company website)
 #   tags:    optional; they are added to the tag cloud and the /tag/... pages
 #   summary: optional one-line description (shown on /work-experience/)
+#   highlights: optional contribution bullets (work-experience page and PDF CV)
 
 - company: ScienceSoft.com
   role: System Administrator
@@ -55,3 +56,27 @@
   start: 2024-07
   end: 2025-10
   page: /mercedes/
+  highlights:
+    - "Deliver enterprise application and infrastructure migrations, including IBM Cognos and supporting database and application services."
+    - "Engineer monitoring and load-testing workflows with Icinga, Datadog, SAP tooling, and Linux/Windows infrastructure."
+
+- company: Libertex Group
+  role: Information Technology Infrastructure Architect
+  start: 2026-01
+  end: present
+  page: /libertex/
+  tags:
+    - AWS
+    - Cloud Architecture
+    - Infrastructure Governance
+    - FinOps
+    - Cost Optimization
+    - Budget Forecasting
+    - AI
+    - Machine Learning
+    - MCP
+  summary: "Contract infrastructure architect with a primary AWS focus: cloud governance, FinOps, and an evolving internal AI-assisted platform for cost analysis, allocation, and budget forecasting."
+  highlights:
+    - "Design enterprise cloud policies, architectural standards, and multi-account governance, with a primary AWS focus."
+    - "Architect and develop an internal multi-cloud FinOps platform for granular cost analysis, cost allocation, budgeting, and scenario-based forecasting."
+    - "Develop AI-assisted analytical models and MCP-based integrations to investigate cost drivers, discounts, and optimisation opportunities."

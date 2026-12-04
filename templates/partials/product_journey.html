@@ -1,0 +1,41 @@
+{% macro product_year(group) -%}
+<div class="journey-year">
+  <h3 class="journey-year-label">{{ group.year }}</h3>
+  <ol class="journey-cards">
+    {% for milestone in group["items"] %}
+    {% set p = milestone.page %}
+    <li class="journey-milestone">
+      <a class="journey-product" href="{{ p.url }}">
+        <time datetime="{{ milestone.date_value }}">{{ milestone.date_kind }} {{ milestone.date_label }}</time>
+        <h4>{{ p.title }}</h4>
+        <p>{{ p.summary | truncate_text(150) }}</p>
+        <span class="journey-more">Explore product</span>
+      </a>
+      {% if p.tag_items %}
+      <ul class="journey-tags" aria-label="{{ p.title }} topics">
+        {% for tag in p.tag_items[:3] %}<li><a href="{{ tag.url }}">{{ tag.name }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{%- endmacro %}
+
+<section class="section product-journey" aria-labelledby="product-journey-title">
+  <div class="container">
+    <header class="journey-heading">
+      <h2 class="section-title center" id="product-journey-title"><a href="/products/">Product Timeline</a></h2>
+      <p>Independent apps and tools. First releases and milestones along the way.</p>
+    </header>
+    {{ product_year(product_years[0]) }}
+    {% if product_years | length > 1 %}
+    <details class="journey-history">
+      <summary>Explore earlier products <span>{{ product_years[-1].year }}–{{ product_years[1].year }}</span></summary>
+      <div class="journey-earlier">
+        {% for group in product_years[1:] %}{{ product_year(group) }}{% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </div>
+</section>

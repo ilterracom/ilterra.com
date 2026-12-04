@@ -5,11 +5,12 @@
 #}
 <div class="timeline" data-timeline>
   <button class="tl-nav tl-prev" type="button" aria-label="Earlier" hidden>{{ icon("chevron-left") }}</button>
-  <div class="tl-viewport" tabindex="0" aria-label="Experience timeline, scroll sideways for more">
+  <div class="tl-viewport" tabindex="0" role="region" aria-label="Contract experience timeline">
     <ol class="tl-track" style="--n: {{ experience | length }}">
       {% for e in experience %}
       <li class="tl-item {{ 'tl-up' if loop.index0 is even else 'tl-down' }}">
         <article class="tl-card">
+          {% if not e.end_date %}<p class="tl-status">Current contract</p>{% endif %}
           <h3 class="tl-company">
             {% if e.page %}<a href="{{ e.page }}">{{ e.company }}</a>{% elif e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.company }}</a>{% else %}{{ e.company }}{% endif %}
           </h3>

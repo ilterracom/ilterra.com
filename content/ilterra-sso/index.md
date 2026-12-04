@@ -6,6 +6,9 @@ categories:
 - our-products
 - our-products/web
 tags:
+- SSO
+- OpenID Connect
+- Azure Entra ID
 - php
 - wordpress
 summary: 'A lightweight, secure WordPress sign-in plugin: log in via Microsoft Entra ID (formerly Azure AD) using OpenID Connect.'

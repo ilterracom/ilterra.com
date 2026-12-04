@@ -2,9 +2,13 @@
 title: NetCB
 date: '2026-12-03'
 type: product
+release_date: "2026-12"
 categories:
 - our-products
 tags:
+- Clipboard Sharing
+- Encrypted Transfers
+- Local Network
 - macOS
 - productivity
 weight: 15

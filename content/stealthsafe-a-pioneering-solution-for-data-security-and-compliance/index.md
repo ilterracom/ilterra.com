@@ -2,6 +2,7 @@
 title: 'StealthSafe: A Pioneering Solution for Data Security and Compliance'
 date: '2024-01-10'
 type: product
+product_timeline: false  # The current product introduction is /products/stealth-safe/.
 categories:
 - our-products
 - our-products/mobile
